@@ -1,0 +1,186 @@
+pack:
+  id: go-basics
+  title: Go Basics by Example
+  subject: go
+  audience: beginner
+  lessons:
+    - id: go/hello-world
+      title: Hello World
+      concept: A Go program runs from `main`
+      prerequisites: []
+      example:
+        prompt: |
+          package main
+
+          import "fmt"
+
+          func main() {
+              fmt.Println("hello world")
+          }
+        expected_result: |
+          hello world
+      explanation:
+        - line_or_step: package main
+          note: Executable Go programs start in the `main` package.
+        - line_or_step: import "fmt"
+          note: `fmt` provides printing functions.
+        - line_or_step: func main()
+          note: `main` is the entry point the program runs first.
+        - line_or_step: fmt.Println("hello world")
+          note: This prints a line of text to standard output.
+      exercise:
+        prompt: Change the program so it prints your name instead of `hello world`.
+        expected_answer: A call to `fmt.Println` with a different string literal.
+        hint: Change only the text inside the quotes.
+      common_mistakes:
+        - Removing `package main`
+        - Renaming `main` to another function name
+      advance_to:
+        - go/variables
+      remediate_to: []
+
+    - id: go/variables
+      title: Variables
+      concept: Variables store values for later use
+      prerequisites:
+        - go/hello-world
+      example:
+        prompt: |
+          package main
+
+          import "fmt"
+
+          func main() {
+              name := "Ada"
+              fmt.Println(name)
+          }
+        expected_result: |
+          Ada
+      explanation:
+        - line_or_step: name := "Ada"
+          note: `:=` creates a new variable and assigns a value.
+        - line_or_step: fmt.Println(name)
+          note: The variable value is printed instead of typing the text again.
+      exercise:
+        prompt: Create a variable called `age` with the value `20` and print it.
+        expected_answer: A variable declaration using `:=` followed by `fmt.Println(age)`.
+        hint: Follow the same pattern as `name := "Ada"`.
+      common_mistakes:
+        - Printing `"age"` instead of the variable `age`
+        - Forgetting to use the variable after declaring it
+      advance_to:
+        - go/for-loops
+      remediate_to:
+        - go/hello-world
+
+    - id: go/for-loops
+      title: For Loops
+      concept: A `for` loop repeats work
+      prerequisites:
+        - go/variables
+      example:
+        prompt: |
+          package main
+
+          import "fmt"
+
+          func main() {
+              for i := 1; i <= 3; i++ {
+                  fmt.Println(i)
+              }
+          }
+        expected_result: |
+          1
+          2
+          3
+      explanation:
+        - line_or_step: for i := 1; i <= 3; i++
+          note: The loop starts at 1, runs while `i <= 3`, and increments after each round.
+        - line_or_step: fmt.Println(i)
+          note: This statement runs once per iteration.
+      exercise:
+        prompt: Change the loop so it prints `2`, `3`, and `4`.
+        expected_answer: Update the start and end values to match the new range.
+        hint: Change `1` to `2` and `3` to `4`.
+      common_mistakes:
+        - Starting at 0 by habit
+        - Using `< 4` while still expecting to print 4
+      advance_to:
+        - go/functions
+      remediate_to:
+        - go/variables
+
+    - id: go/functions
+      title: Functions
+      concept: Functions package reusable behavior
+      prerequisites:
+        - go/for-loops
+      example:
+        prompt: |
+          package main
+
+          import "fmt"
+
+          func greet(name string) {
+              fmt.Println("hello", name)
+          }
+
+          func main() {
+              greet("Ada")
+          }
+        expected_result: |
+          hello Ada
+      explanation:
+        - line_or_step: func greet(name string)
+          note: This defines a function named `greet` that takes one string parameter.
+        - line_or_step: greet("Ada")
+          note: This calls the function with the argument `"Ada"`.
+      exercise:
+        prompt: Call `greet` with your own name.
+        expected_answer: Replace `"Ada"` with another string argument.
+        hint: Change only the value passed into `greet(...)`.
+      common_mistakes:
+        - Changing the function name in one place but not the other
+        - Passing an unquoted word instead of a string
+      advance_to:
+        - go/if-statements
+      remediate_to:
+        - go/for-loops
+
+    - id: go/if-statements
+      title: If Statements
+      concept: `if` chooses code based on a condition
+      prerequisites:
+        - go/functions
+      example:
+        prompt: |
+          package main
+
+          import "fmt"
+
+          func main() {
+              score := 85
+
+              if score >= 60 {
+                  fmt.Println("pass")
+              } else {
+                  fmt.Println("fail")
+              }
+          }
+        expected_result: |
+          pass
+      explanation:
+        - line_or_step: score >= 60
+          note: This condition evaluates to true or false.
+        - line_or_step: if ... else
+          note: Go runs the first branch when the condition is true, otherwise the second branch.
+      exercise:
+        prompt: Change the example so it prints `fail`.
+        expected_answer: Lower `score` below 60 or change the condition accordingly.
+        hint: The smallest change is to modify the score value.
+      common_mistakes:
+        - Using `=` instead of `==` in comparisons
+        - Changing the printed text without changing the condition
+      advance_to: []
+      remediate_to:
+        - go/functions

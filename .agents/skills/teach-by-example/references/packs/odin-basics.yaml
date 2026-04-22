@@ -1,0 +1,223 @@
+pack:
+  id: odin-basics
+  title: Odin Basics by Example
+  subject: odin
+  audience: beginner
+  lessons:
+    - id: odin/hello-world
+      title: Hello World
+      concept: Odin programs start in `package main` and run `main`
+      prerequisites: []
+      example:
+        prompt: |
+          package main
+
+          import "core:fmt"
+
+          main :: proc() {
+              fmt.println("Hello, Odin!")
+          }
+        expected_result: |
+          Hello, Odin!
+      explanation:
+        - line_or_step: package main
+          note: Executable Odin programs live in the `main` package.
+        - line_or_step: import "core:fmt"
+          note: `fmt` from the `core` library gives us printing procedures.
+        - line_or_step: main :: proc()
+          note: `main` is the procedure the program starts from.
+        - line_or_step: fmt.println("Hello, Odin!")
+          note: This prints a line of text.
+      exercise:
+        prompt: Change the program so it prints your name instead of `Hello, Odin!`.
+        expected_answer: Keep the structure and change only the string passed to `fmt.println`.
+        hint: The smallest change is inside the quotes.
+      common_mistakes:
+        - Removing `package main`
+        - Changing `main` to another name
+      advance_to:
+        - odin/variables
+      remediate_to: []
+
+    - id: odin/variables
+      title: Variables
+      concept: `:=` declares a variable and lets Odin infer its type
+      prerequisites:
+        - odin/hello-world
+      example:
+        prompt: |
+          package main
+
+          import "core:fmt"
+
+          main :: proc() {
+              name := "Ada"
+              fmt.println(name)
+          }
+        expected_result: |
+          Ada
+      explanation:
+        - line_or_step: name := "Ada"
+          note: `:=` creates a variable and infers its type from the value.
+        - line_or_step: fmt.println(name)
+          note: The variable value is printed instead of repeating the literal.
+      exercise:
+        prompt: Create a variable called `age` with the value `20` and print it.
+        expected_answer: A declaration like `age := 20` followed by `fmt.println(age)`.
+        hint: Follow the same two-line pattern as the example.
+      common_mistakes:
+        - Printing `"age"` instead of `age`
+        - Declaring the variable but never using it
+      advance_to:
+        - odin/if-statements
+      remediate_to:
+        - odin/hello-world
+
+    - id: odin/if-statements
+      title: If Statements
+      concept: `if` runs code based on a condition
+      prerequisites:
+        - odin/variables
+      example:
+        prompt: |
+          package main
+
+          import "core:fmt"
+
+          main :: proc() {
+              score := 85
+
+              if score >= 60 {
+                  fmt.println("pass")
+              } else {
+                  fmt.println("fail")
+              }
+          }
+        expected_result: |
+          pass
+      explanation:
+        - line_or_step: if score >= 60
+          note: Odin checks whether the condition is true.
+        - line_or_step: { ... } else { ... }
+          note: Odin runs one block when the condition is true and the other when it is false.
+      exercise:
+        prompt: Change the example so it prints `fail`.
+        expected_answer: Lower the score below 60 or change the condition accordingly.
+        hint: The simplest edit is to change only the score value.
+      common_mistakes:
+        - Using assignment where a comparison is intended
+        - Changing the printed text instead of the condition or input
+      advance_to:
+        - odin/for-loops
+      remediate_to:
+        - odin/variables
+
+    - id: odin/for-loops
+      title: For Loops
+      concept: Odin uses `for` for repetition
+      prerequisites:
+        - odin/if-statements
+      example:
+        prompt: |
+          package main
+
+          import "core:fmt"
+
+          main :: proc() {
+              for i := 0; i < 3; i += 1 {
+                  fmt.println(i)
+              }
+          }
+        expected_result: |
+          0
+          1
+          2
+      explanation:
+        - line_or_step: i := 0
+          note: The loop counter starts at 0.
+        - line_or_step: i < 3
+          note: The loop continues while this condition stays true.
+        - line_or_step: i += 1
+          note: The counter increases after each iteration.
+      exercise:
+        prompt: Change the loop so it prints `1`, `2`, and `3`.
+        expected_answer: Start at `1` and run while `i < 4`, or use another equivalent range.
+        hint: Change the start and stop values together.
+      common_mistakes:
+        - Forgetting that `i < 3` excludes 3
+        - Changing only the start value
+      advance_to:
+        - odin/procedures
+      remediate_to:
+        - odin/if-statements
+
+    - id: odin/procedures
+      title: Procedures
+      concept: Procedures package reusable behavior
+      prerequisites:
+        - odin/for-loops
+      example:
+        prompt: |
+          package main
+
+          import "core:fmt"
+
+          greet :: proc(name: string) {
+              fmt.println("Hello,", name)
+          }
+
+          main :: proc() {
+              greet("Ada")
+          }
+        expected_result: |
+          Hello, Ada
+      explanation:
+        - line_or_step: greet :: proc(name: string)
+          note: This defines a procedure named `greet` that accepts one string parameter.
+        - line_or_step: greet("Ada")
+          note: This calls the procedure with the argument `"Ada"`.
+      exercise:
+        prompt: Call `greet` with your own name.
+        expected_answer: Keep the procedure and change only the string argument in the call.
+        hint: Replace `"Ada"` with another string.
+      common_mistakes:
+        - Passing an unquoted identifier instead of a string literal
+        - Changing the procedure name in one place but not the other
+      advance_to:
+        - odin/packages-imports
+      remediate_to:
+        - odin/for-loops
+
+    - id: odin/packages-imports
+      title: Packages and Imports
+      concept: Odin organizes code by package directories and imported libraries
+      prerequisites:
+        - odin/procedures
+      example:
+        prompt: |
+          package main
+
+          import "core:fmt"
+
+          main :: proc() {
+              fmt.println("using core:fmt")
+          }
+        expected_result: |
+          using core:fmt
+      explanation:
+        - line_or_step: package main
+          note: Every `.odin` file in the same directory must use the same package name.
+        - line_or_step: import "core:fmt"
+          note: `core:` names the library collection and `fmt` is the package we are importing.
+        - line_or_step: fmt.println(...)
+          note: Imported package names qualify the procedures they provide.
+      exercise:
+        prompt: Explain in one sentence why `fmt.println` needs the `fmt` prefix.
+        expected_answer: The answer should mention that `fmt` is the imported package name used to access its procedures.
+        hint: Focus on what `import "core:fmt"` makes available.
+      common_mistakes:
+        - Thinking package nesting implies inheritance or automatic imports
+        - Assuming files in one directory can use different package names
+      advance_to: []
+      remediate_to:
+        - odin/procedures

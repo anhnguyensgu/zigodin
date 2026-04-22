@@ -1,0 +1,12 @@
+version = 1
+
+[[package]]
+name = "odin-http"
+source = "git"
+git = "https://github.com/laytan/odin-http.git"
+requested = "HEAD"
+version = "0.0.4-beta"
+rev = "112c49b5bcee31308a695cc3f05d156d314a61a6"
+lib-path = "."
+dependencies = []
+

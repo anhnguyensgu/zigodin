@@ -1,0 +1,25 @@
+{
+  "name": "teach-by-example",
+  "version": "0.1.0",
+  "description": "Example-first tutoring for Codex.",
+  "author": {
+    "name": "Nguyen Tuan Anh"
+  },
+  "license": "MIT",
+  "keywords": ["education", "tutor", "examples", "learning", "go", "odin"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Teach by Example",
+    "shortDescription": "Teach any topic through small worked examples.",
+    "longDescription": "A reusable tutoring skill for Codex that teaches one concept at a time using a minimal example, a short explanation, and a micro exercise.",
+    "developerName": "Nguyen Tuan Anh",
+    "category": "Education",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Teach me Go loops by example.",
+      "Teach me Odin basics by example.",
+      "Explain recursion with tiny exercises."
+    ],
+    "brandColor": "#2563EB"
+  }
+}

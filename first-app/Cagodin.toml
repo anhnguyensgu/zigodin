@@ -1,0 +1,10 @@
+[package]
+name = "first-app"
+version = "0.1.0"
+
+[[bin]]
+name = "first-app"
+path = "src"
+
+[dependencies]
+http = { package = "odin-http", git = "https://github.com/laytan/odin-http.git" }
